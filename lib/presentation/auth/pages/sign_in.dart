@@ -1,13 +1,16 @@
 import 'package:aemart/common/helper/navigator/app_navigator.dart';
 import 'package:aemart/common/widgets/appbar/app_bar.dart';
 import 'package:aemart/common/widgets/button/basic_app_button.dart';
+import 'package:aemart/data/auth/models/user_signin_req.dart';
 import 'package:aemart/presentation/auth/pages/enter_password.dart';
 import 'package:aemart/presentation/auth/pages/sign_up.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SignInPage extends StatelessWidget {
-  const SignInPage({super.key});
+  SignInPage({super.key});
+
+  final TextEditingController _emailCon = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -39,13 +42,19 @@ class SignInPage extends StatelessWidget {
   }
 
   Widget _emailField(BuildContext context) {
-    return TextFormField(decoration: InputDecoration(hintText: 'Enter email'));
+    return TextFormField(
+      controller: _emailCon,
+      decoration: InputDecoration(hintText: 'Enter email'),
+    );
   }
 
   Widget _continueButton(BuildContext context) {
     return BasicAppButton(
       onPressed: () {
-        AppNavigator.push(context, const EnterPasswordPage());
+        AppNavigator.push(
+          context,
+          EnterPasswordPage(signInReq: UserSigninReq(email: _emailCon.text)),
+        );
       },
       title: 'Continue',
     );

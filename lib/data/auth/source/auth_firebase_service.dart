@@ -1,11 +1,14 @@
 import 'package:aemart/data/auth/models/user_creation_req.dart';
+import 'package:aemart/data/auth/models/user_signin_req.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 abstract class AuthFirebaseService {
   Future<Either> signUp(UserCreationReq user);
+  Future<Either> signIn(UserSigninReq user);
   Future<Either> getAges();
+  Future<Either> sendPasswordResetEmail(String email);
 }
 
 class AuthFirebaseServiceImpl extends AuthFirebaseService {
@@ -54,6 +57,39 @@ class AuthFirebaseServiceImpl extends AuthFirebaseService {
       return Right(returnedData.docs);
     } catch (err) {
       return const Left('Please try again');
+    }
+  }
+
+  @override
+  Future<Either<dynamic, dynamic>> signIn(UserSigninReq user) async {
+    try {
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: user.email!,
+        password: user.password!,
+      );
+
+      return const Right('Sign in was successfull');
+    } on FirebaseException catch (err) {
+      String message = '';
+
+      if (err.code == 'invalid-email') {
+        message = 'Nott user found for that email';
+      } else if (err.code == 'invalid-credential') {
+        message = 'Wrong password provided for that user';
+      }
+
+      return Left(message);
+    }
+  }
+
+  @override
+  Future<Either> sendPasswordResetEmail(String email) async {
+    try {
+      await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+
+      return Right('Password reset email is sent');
+    } catch (err) {
+      return Left('Please try again');
     }
   }
 }
