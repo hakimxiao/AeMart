@@ -6,6 +6,7 @@ import 'package:aemart/common/widgets/button/basic_reactive_button.dart';
 import 'package:aemart/data/auth/models/user_signin_req.dart';
 import 'package:aemart/domain/auth/usecases/sign_in.dart';
 import 'package:aemart/presentation/auth/pages/forgot_password.dart';
+import 'package:aemart/presentation/home/pages/home.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,7 +36,9 @@ class EnterPasswordPage extends StatelessWidget {
                 ScaffoldMessenger.of(context).showSnackBar(snackbar);
               }
 
-              if (state is ButtonSuccessState) {}
+              if (state is ButtonSuccessState) {
+                AppNavigator.pushAndRemove(context, HomePage());
+              }
             },
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
