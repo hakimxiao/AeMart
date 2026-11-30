@@ -1,6 +1,7 @@
 import 'package:aemart/data/auth/repository/auth_repository_impl.dart';
 import 'package:aemart/data/auth/source/auth_firebase_service.dart';
 import 'package:aemart/domain/auth/repository/auth_repository.dart';
+import 'package:aemart/domain/auth/usecases/get_ages.dart';
 import 'package:aemart/domain/auth/usecases/sign_up.dart';
 import 'package:get_it/get_it.dart';
 
@@ -15,4 +16,5 @@ Future<void> initializeDependencies() async {
 
   // Usecases
   sl.registerSingleton<SignUpUseCase>(SignUpUseCase());
+  sl.registerSingleton<GetAgesUseCase>(GetAgesUseCase());
 }

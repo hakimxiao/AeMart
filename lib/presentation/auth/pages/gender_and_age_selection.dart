@@ -1,3 +1,4 @@
+import 'package:aemart/common/bloc/button/buton_state.dart';
 import 'package:aemart/common/bloc/button/button_state_cubit.dart';
 import 'package:aemart/common/helper/bottomsheet/bottomsheet.dart';
 import 'package:aemart/common/widgets/appbar/app_bar.dart';
@@ -9,7 +10,7 @@ import 'package:aemart/presentation/auth/bloc/age_selection_cubit.dart';
 import 'package:aemart/presentation/auth/bloc/ages_display_cubit.dart';
 import 'package:aemart/presentation/auth/bloc/gender_selection_cubit.dart';
 import 'package:aemart/presentation/auth/widgets/ages.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class GenderAndAgeSelectionPage extends StatelessWidget {
@@ -28,26 +29,40 @@ class GenderAndAgeSelectionPage extends StatelessWidget {
           BlocProvider(create: (context) => AgesDisplayCubit()),
           BlocProvider(create: (context) => ButtonStateCubit()),
         ],
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 40),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _tellUs(),
-                  const SizedBox(height: 30),
-                  _gender(context),
-                  const SizedBox(height: 30),
-                  howOld(),
-                  const SizedBox(height: 30),
-                  _age(),
-                ],
+        child: BlocListener<ButtonStateCubit, ButtonState>(
+          listener: (context, state) {
+            if (state is ButtonFailureState) {
+              var snackBar = SnackBar(
+                content: Text(state.errorMessage),
+                behavior: SnackBarBehavior.floating,
+              );
+              ScaffoldMessenger.of(context).showSnackBar(snackBar);
+            }
+          },
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 40,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _tellUs(),
+                    const SizedBox(height: 30),
+                    _gender(context),
+                    const SizedBox(height: 30),
+                    howOld(),
+                    const SizedBox(height: 30),
+                    _age(),
+                  ],
+                ),
               ),
-            ),
-            const Spacer(),
-            _finishButton(context),
-          ],
+              const Spacer(),
+              _finishButton(context),
+            ],
+          ),
         ),
       ),
     );

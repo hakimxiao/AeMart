@@ -2,7 +2,7 @@ import 'package:aemart/common/helper/navigator/app_navigator.dart';
 import 'package:aemart/common/widgets/appbar/app_bar.dart';
 import 'package:aemart/common/widgets/button/basic_app_button.dart';
 import 'package:aemart/presentation/auth/pages/enter_password.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ForgotPasswordPage extends StatelessWidget {
   const ForgotPasswordPage({super.key});

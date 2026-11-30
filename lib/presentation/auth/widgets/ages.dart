@@ -2,7 +2,7 @@ import 'package:aemart/presentation/auth/bloc/age_selection_cubit.dart';
 import 'package:aemart/presentation/auth/bloc/ages_display_cubit.dart';
 import 'package:aemart/presentation/auth/bloc/ages_display_state.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class Ages extends StatelessWidget {

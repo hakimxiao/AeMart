@@ -1,13 +1,19 @@
 import 'package:aemart/common/helper/navigator/app_navigator.dart';
 import 'package:aemart/common/widgets/appbar/app_bar.dart';
 import 'package:aemart/common/widgets/button/basic_app_button.dart';
-import 'package:aemart/presentation/auth/pages/enter_password.dart';
+import 'package:aemart/data/auth/models/user_creation_req.dart';
+import 'package:aemart/presentation/auth/pages/gender_and_age_selection.dart';
 import 'package:aemart/presentation/auth/pages/sign_in.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SignUpPage extends StatelessWidget {
-  const SignUpPage({super.key});
+  SignUpPage({super.key});
+
+  final TextEditingController _firstNameCon = TextEditingController();
+  final TextEditingController _lastNameCon = TextEditingController();
+  final TextEditingController _emailCon = TextEditingController();
+  final TextEditingController _passwordCon = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -46,30 +52,46 @@ class SignUpPage extends StatelessWidget {
 
   Widget _firstNameField(BuildContext context) {
     return TextFormField(
-      decoration: InputDecoration(hintText: 'Fill your first name'),
+      controller: _firstNameCon,
+      decoration: const InputDecoration(hintText: 'Fill your first name'),
     );
   }
 
   Widget _lastNameField(BuildContext context) {
     return TextFormField(
-      decoration: InputDecoration(hintText: 'Fill your last name'),
+      controller: _lastNameCon,
+      decoration: const InputDecoration(hintText: 'Fill your last name'),
     );
   }
 
   Widget _emailField(BuildContext context) {
-    return TextFormField(decoration: InputDecoration(hintText: 'Enter email'));
+    return TextFormField(
+      controller: _emailCon,
+      decoration: const InputDecoration(hintText: 'Enter email'),
+    );
   }
 
   Widget _passwordField(BuildContext context) {
     return TextFormField(
-      decoration: InputDecoration(hintText: 'Enter your password'),
+      controller: _passwordCon,
+      decoration: const InputDecoration(hintText: 'Enter your password'),
     );
   }
 
   Widget _continueButton(BuildContext context) {
     return BasicAppButton(
       onPressed: () {
-        AppNavigator.push(context, const EnterPasswordPage());
+        AppNavigator.push(
+          context,
+          GenderAndAgeSelectionPage(
+            userCreationReq: UserCreationReq(
+              firstName: _firstNameCon.text,
+              lastName: _lastNameCon.text,
+              email: _emailCon.text,
+              password: _passwordCon.text,
+            ),
+          ),
+        );
       },
       title: 'Continue',
     );

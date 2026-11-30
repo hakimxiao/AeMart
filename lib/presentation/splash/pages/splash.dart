@@ -3,7 +3,7 @@ import 'package:aemart/core/configs/theme/app_colors.dart';
 import 'package:aemart/presentation/auth/pages/sign_in.dart';
 import 'package:aemart/presentation/splash/bloc/splash_cubit.dart';
 import 'package:aemart/presentation/splash/bloc/splash_state.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
