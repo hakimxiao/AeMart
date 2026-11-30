@@ -7,4 +7,5 @@ abstract class AuthRepository {
   Future<Either> signIn(UserSigninReq user);
   Future<Either> getAges();
   Future<Either> sendPasswordResetEmail(String email);
+  Future<bool> isLoggedIn();
 }

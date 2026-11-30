@@ -1,6 +1,8 @@
+import 'package:aemart/common/helper/navigator/app_navigator.dart';
 import 'package:aemart/core/configs/assets/app_vectors.dart';
 import 'package:aemart/core/configs/theme/app_colors.dart';
 import 'package:aemart/presentation/auth/pages/sign_in.dart';
+import 'package:aemart/presentation/home/pages/home.dart';
 import 'package:aemart/presentation/splash/bloc/splash_cubit.dart';
 import 'package:aemart/presentation/splash/bloc/splash_state.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,10 +17,11 @@ class SplashPage extends StatelessWidget {
     return BlocListener<SplashCubit, SplashState>(
       listener: (context, state) {
         if (state is UnAuthenticated) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => SignInPage()),
-          );
+          AppNavigator.pushReplacement(context, SignInPage());
+        }
+
+        if (state is Authenticated) {
+          AppNavigator.pushReplacement(context, const HomePage());
         }
       },
       child: Scaffold(
